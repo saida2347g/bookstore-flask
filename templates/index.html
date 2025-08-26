@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+    <title>Книжный магазин</title>
+</head>
+<body>
+    <h1>Книжный магазин</h1>
+    <p><a href="/login">Войти</a> | <a href="/register">Регистрация</a> | <a href="/admin">Админка</a></p>
+
+    <h2>Список книг</h2>
+    <p>
+        Сортировка:
+        <a href="/?sort_by=author">По автору</a> |
+        <a href="/?sort_by=category">По категории</a> |
+        <a href="/?sort_by=year">По году</a>
+    </p>
+    <ul>
+        {% for book in books %}
+            <li>
+                <b>{{ book.title }}</b> — {{ book.author }} ({{ book.year }}) — {{ book.category }} — {{ book.status }}
+                <br>
+                <a href="/rent/{{ book.id }}/2w">Аренда 2 недели</a> |
+                <a href="/rent/{{ book.id }}/1m">Аренда 1 месяц</a> |
+                <a href="/rent/{{ book.id }}/3m">Аренда 3 месяца</a> |
+                <a href="/rent/{{ book.id }}/buy">Купить</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
